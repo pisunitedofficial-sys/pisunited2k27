@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="cola" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a2e12"/><stop offset="1" stop-color="#2a0c05"/></linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f7b0"/><stop offset="1" stop-color="#9ccf6e"/></linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf6a"/><stop offset="1" stop-color="#f08a24"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".3" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".85" r=".6"><stop offset="0" stop-color="#f6dcc0" stop-opacity=".18"/><stop offset="1" stop-color="#f6dcc0" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="#0e0f16"/>
+  <rect width="600" height="600" fill="url(#glow)"/>
+  <ellipse cx="300" cy="470" rx="230" ry="22" fill="#000" opacity=".55"/>
+  <!-- lime soda -->
+  <g transform="translate(110 210)">
+    <line x1="70" y1="-40" x2="40" y2="200" stroke="#e0566b" stroke-width="10" stroke-linecap="round"/>
+    <path d="M0 20h120l-12 236H12z" fill="url(#lime)"/>
+    <rect x="22" y="70" width="34" height="34" rx="6" fill="#fff" opacity=".55" transform="rotate(-12 39 87)"/>
+    <rect x="62" y="96" width="30" height="30" rx="6" fill="#fff" opacity=".5" transform="rotate(14 77 111)"/>
+    <circle cx="112" cy="20" r="30" fill="#c7e86b" stroke="#7fae3a" stroke-width="6"/>
+    <path d="M112 -4v48M88 20h48M95 3l34 34M129 3L95 37" stroke="#7fae3a" stroke-width="3"/>
+    <path d="M0 20h120l-12 236H12z" fill="url(#glass)" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>
+  </g>
+  <!-- cola -->
+  <g transform="translate(240 150)">
+    <line x1="90" y1="-50" x2="60" y2="240" stroke="#f6dcc0" stroke-width="10" stroke-linecap="round"/>
+    <path d="M0 30h130l-14 290H14z" fill="url(#cola)"/>
+    <rect x="24" y="44" width="36" height="36" rx="6" fill="#fff" opacity=".45" transform="rotate(10 42 62)"/>
+    <rect x="70" y="60" width="32" height="32" rx="6" fill="#fff" opacity=".4" transform="rotate(-16 86 76)"/>
+    <g fill="#fff" opacity=".5"><circle cx="40" cy="160" r="4"/><circle cx="80" cy="200" r="3"/><circle cx="60" cy="240" r="4"/><circle cx="95" cy="140" r="3"/></g>
+    <path d="M0 30h130l-14 290H14z" fill="url(#glass)" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>
+  </g>
+  <!-- orange -->
+  <g transform="translate(390 240)">
+    <path d="M0 10h100l-10 216H10z" fill="url(#orange)"/>
+    <rect x="18" y="40" width="28" height="28" rx="5" fill="#fff" opacity=".5" transform="rotate(-8 32 54)"/>
+    <circle cx="10" cy="12" r="26" fill="#ffb347" stroke="#e07b1a" stroke-width="5"/>
+    <path d="M0 10h100l-10 216H10z" fill="url(#glass)" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>
+  </g>
+</svg>

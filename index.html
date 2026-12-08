@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#PISUNITED 2K27 — Ticket</title>
+<meta name="claude:search" content="Event website for the PISUNITED 2K27 New Year party at Imperial Palace, Chandrapur on 31 December 2026 with a live Sufi night and anchor RJ Sam. Visitors see the passes, venue layout and dinner menu, then book a pass, pay by UPI and upload a payment screenshot. Ticket design template for a concert ticketing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Outfit:wght@400;500;600&family=Bebas+Neue&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body,Outfit),system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%}a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:700;margin:0;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,46px);color:var(--h)}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:var(--r-btn,999px);border:1px solid var(--acc);background:var(--acc);color:var(--acc-ink);font:600 16px Outfit,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.script{font:400 clamp(28px,3.4vw,40px)/1.1 'Great Vibes',cursive;color:var(--acc2);margin:0 0 6px}
+.sub{color:var(--mute);max-width:640px;margin:10px 0 0;font-size:17px}
+.note{font-size:13px;color:var(--mute)}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);background:var(--navbg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .brand{font-family:var(--head);font-weight:700;text-decoration:none;font-size:18px;color:var(--h)}
+nav .links{display:flex;gap:22px;align-items:center}nav .links a{text-decoration:none;font-size:15px}
+nav .links .btn{min-height:40px;padding:0 18px}
+@media(max-width:860px){nav .links a:not(.btn){display:none}}
+.tag{display:inline-block;font:600 11px Outfit;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:3px}
+.tag.v{background:rgba(60,170,110,.16);color:#3fae78}.tag.n{background:rgba(220,70,60,.16);color:#d9584c}
+.who{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:8px;background:var(--acc2);color:var(--bg)}
+.minb{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:8px;background:var(--acc);color:var(--acc-ink)}
+.partner{display:flex;align-items:center;gap:16px;margin-top:22px}
+.partner img{width:96px;height:96px;object-fit:contain;background:#fff;border-radius:18px;padding:6px;border:1px solid var(--line)}
+.partner b{display:block;font-size:18px;color:var(--h)}.partner span{font-size:14px;color:var(--mute)}
+/* booking */
+.book .wrap{max-width:780px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:24px 0;padding:0;list-style:none}
+.steps li{padding-top:10px;border-top:3px solid var(--line);color:var(--mute);font-size:14px}.steps li.on{border-color:var(--acc);color:var(--h)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card,22px);padding:clamp(20px,4vw,36px)}
+.panel[hidden]{display:none}
+label{display:block;font-weight:500;margin:16px 0 6px}
+input,select{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--field);color:var(--ink);font:16px Outfit,sans-serif}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line2);background:var(--field);color:var(--ink);font-size:22px;cursor:pointer}.qty button[disabled]{opacity:.35;cursor:not-allowed}
+.qty output{min-width:44px;text-align:center;font-size:20px}
+.hint{font-size:13px;color:var(--mute);margin-top:6px}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:24px 0 16px;padding-top:16px;border-top:1px solid var(--line)}
+.total b{font-size:32px;color:var(--h);white-space:nowrap}
+.err{color:#e5533f;font-size:14px;min-height:20px;margin-top:8px}
+.pay{display:grid;grid-template-columns:220px minmax(0,1fr);gap:26px;align-items:center}
+@media(max-width:600px){.pay{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.qr{width:220px;height:220px;background:#fff;border-radius:16px;padding:12px;display:grid;place-items:center;color:#333;font-size:13px;text-align:center}
+.qr img,.qr canvas,.qr svg{width:100%!important;height:100%!important;display:block}
+.amt{font-size:36px;color:var(--h);font-weight:600;white-space:nowrap}
+.upi{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.upi code{font-size:17px;background:var(--field);border:1px solid var(--line2);border-radius:10px;padding:8px 12px}
+.sbtn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--acc);background:transparent;color:var(--ink);font:500 15px Outfit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.drop{display:block;border:2px dashed var(--line2);border-radius:16px;padding:22px;text-align:center;cursor:pointer;color:var(--mute);font-weight:400}
+.drop input{display:none}.drop img{max-height:240px;max-width:100%;border-radius:10px;margin-top:12px}
+.nav2{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:24px}
+.done{text-align:center}.tick{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:var(--acc-ink);font-size:34px}
+.bid{font:700 30px var(--head);color:var(--h);letter-spacing:.04em}
+.sumt{width:100%;border-collapse:collapse;margin:18px 0;text-align:left}.sumt td{padding:8px 0;border-bottom:1px solid var(--line)}.sumt td:last-child{text-align:right;font-weight:600}
+/* venue + contact */
+.zones{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.zones li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.zones i{width:14px;height:14px;border-radius:4px;display:block;transform:translateY(2px)}.zones b{font-weight:600}.zones span{display:block;color:var(--mute);font-size:14px}
+.vmap img{width:100%;height:auto;display:block;border-radius:var(--r-card,22px);border:1px solid var(--line)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin-top:28px}
+.ccard{padding:24px;border-radius:var(--r-card,18px);border:1px solid var(--line);background:var(--card)}
+.ccard h3{font-size:17px;color:var(--h);margin-bottom:12px}.ccard ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.ppl li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.ppl a{font-weight:600;text-decoration:none;white-space:nowrap;color:var(--acc2)}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:500}details p{color:var(--mute);margin:8px 0 0}
+footer{padding:36px max(5vw,16px);text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}footer b{color:var(--h)}
+.tsw{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;font:600 13px Outfit;background:#111;color:#fff;padding:8px 14px;border-radius:999px;opacity:.85}
+
+:root{color-scheme:dark;--bg:#1a0609;--card:#2a0c12;--field:#13040a;--ink:#f8ece0;--mute:#cdb3a8;--h:#f6dcc0;--acc:#a3233a;--acc-ink:#fff4e8;--acc2:#e6b98a;--line:rgba(240,200,160,.16);--line2:rgba(240,200,160,.28);--navbg:rgba(26,6,9,.82);--head:Cinzel,Georgia,serif}
+.hero{position:relative;overflow:hidden;isolation:isolate;min-height:min(92vh,820px);display:flex;align-items:center;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.hero .bg{position:absolute;inset:-60px;z-index:-3;background:url(img/artist-portrait.jpg) center 30%/cover;filter:blur(30px) sepia(.3) saturate(1.3) brightness(.42);transform:scale(1.15)}
+.hero .sharp{position:absolute;top:0;right:0;bottom:0;width:min(54%,700px);z-index:-2;background:url(img/artist-portrait.jpg) 50% 22%/cover;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 32%),linear-gradient(0deg,transparent 0%,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 32%),linear-gradient(0deg,transparent 0%,#000 22%);mask-composite:intersect}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 15% 50%,rgba(26,6,9,.65),transparent 70%),linear-gradient(0deg,var(--bg),transparent 30%)}
+.hero .stk{position:absolute;right:max(4vw,16px);bottom:clamp(24px,5vh,56px);left:auto;transform:rotate(-4deg)}
+.hgrid{max-width:1200px;width:100%;margin:0 auto}
+.glass{max-width:560px;padding:clamp(22px,3.5vw,40px);border-radius:30px;background:rgba(42,10,16,.42);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.glass img{width:min(440px,100%);height:auto;display:block}
+.date{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:8px 0}.date b{font:800 clamp(30px,4.4vw,50px)/1 Cinzel,serif;color:var(--h)}.date span{font:34px/1 'Great Vibes',cursive;color:var(--acc2)}
+.where{color:var(--mute);margin:8px 0 20px}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 22px;max-width:420px}.cd div{text-align:center;padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}.cd b{display:block;font:700 26px Cinzel,serif}.cd small{font-size:12px;color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stk{background:var(--acc);color:#fff;font:26px/1 'Great Vibes',cursive;padding:10px 18px 8px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+@media(max-width:820px){.hero{display:block;min-height:0;padding:0 16px 20px}
+ .hero .sharp{position:relative;inset:auto;width:calc(100% + 32px);margin:0 -16px;height:min(68vh,560px);background-position:50% 18%;-webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 28%);mask-image:linear-gradient(0deg,transparent 0%,#000 28%)}
+ .hero .stk{top:18px;bottom:auto;right:16px;font-size:22px}
+ .glass{margin-top:-90px;position:relative;max-width:none}}
+.night{text-align:center;background:linear-gradient(180deg,var(--bg),#2a0a10)}
+.night h2{font-size:clamp(44px,9vw,120px);line-height:.95;color:var(--h)}.night h2 span{display:block;font:clamp(36px,6vw,80px)/1 'Great Vibes',cursive;color:var(--acc2)}
+.night .sub{margin-inline:auto}
+.nphotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px}.nphotos img{width:100%;height:auto;border-radius:22px;display:block}
+@media(max-width:640px){.nphotos{grid-template-columns:1fr}}
+.tagl{font:600 14px Outfit;letter-spacing:.08em;color:var(--acc2);margin:10px 0 4px}
+.hostl{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}.hostl li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}.hostl li::before{content:"✦";color:var(--acc2)}
+.anchor .wrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}.anchor img{width:100%;height:auto;border-radius:24px;display:block;box-shadow:0 30px 70px rgba(0,0,0,.45);border:1px solid var(--line2)}
+@media(max-width:820px){.anchor .wrap{grid-template-columns:1fr}.anchor img{max-width:380px;margin:0 auto}}
+.pgrid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:30px}
+.pass{--c:#e0566b;display:grid;grid-template-columns:minmax(0,1fr) 210px;border-radius:22px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.pass .main{padding:24px 28px;border-left:6px solid var(--c);display:grid;grid-template-rows:auto auto 1fr;gap:12px}
+.pass h3{font-size:22px;color:#fff}
+.pass .meta{display:flex;flex-wrap:wrap;gap:8px;min-height:0}.pass .meta:empty{display:none}
+.pass ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;font-size:15px;color:var(--ink)}
+.pass li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;align-items:start}.pass li::before{content:"✓";color:var(--c);font-weight:700}
+.pass .stub{position:relative;display:grid;align-content:center;justify-items:center;gap:4px;padding:22px 18px;text-align:center;background:color-mix(in srgb,var(--c) 14%,var(--card));border-left:2px dashed rgba(255,255,255,.22)}
+.pass .stub::before,.pass .stub::after{content:"";position:absolute;left:-13px;width:24px;height:24px;border-radius:50%;background:var(--bg)}.pass .stub::before{top:-12px}.pass .stub::after{bottom:-12px}
+.pass .price{font:800 30px/1.1 Cinzel,serif;color:#fff;white-space:nowrap}.pass .per{font-size:13.5px;color:var(--mute)}
+.pass .btn{background:var(--c);border-color:var(--c);color:#1a0609;min-height:44px;width:100%;margin-top:12px}
+@media(max-width:640px){.pass{grid-template-columns:1fr}.pass ul{grid-template-columns:1fr}.pass .main{padding:20px}.pass .stub{border-left:0;border-top:2px dashed rgba(255,255,255,.22);grid-template-columns:auto auto;justify-content:space-between;align-items:center;text-align:left}.pass .stub .btn{grid-column:1/-1;margin-top:8px}.pass .stub::before,.pass .stub::after{display:none}}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:start}@media(max-width:860px){.vgrid{grid-template-columns:1fr}}
+
+/* partners & organisers */
+.spons{background:linear-gradient(180deg,var(--bg),#240910);text-align:center}
+.tabs{display:inline-flex;gap:4px;padding:5px;margin:24px 0 22px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.tabs button{min-height:44px;padding:0 22px;border-radius:999px;border:0;background:transparent;color:var(--mute);font:600 15px Outfit,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--acc);color:#fff4e8}
+.sgh{font-size:20px;color:var(--acc2);margin:34px 0 16px;display:flex;align-items:center;justify-content:center;gap:14px}.sgh::before,.sgh::after{content:"";height:1px;width:min(120px,20vw);background:var(--line2)}
+.lgrid.org .logo-card{flex-basis:290px}
+.lgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}.logo-card{flex:0 1 220px;text-align:left}
+.lgrid[hidden]{display:none}
+.logo-card{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.logo-card img{display:block;width:100%;height:auto;aspect-ratio:640/461;object-fit:cover}
+.logo-card figcaption{padding:12px 16px;font-weight:600;font-size:15px}.logo-card figcaption span{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+/* phone-first tweaks */
+.mbar{display:none}
+@media(max-width:860px){
+ html{scroll-padding-top:118px}
+ nav{flex-wrap:wrap;padding:10px 16px 0;gap:6px}
+ nav .brand{font-size:16px;padding-bottom:4px}
+ nav .links{width:100%;overflow-x:auto;gap:6px;padding-bottom:10px;scrollbar-width:none}nav .links::-webkit-scrollbar{display:none}
+ nav .links a:not(.btn){display:inline-flex;align-items:center;flex:none;min-height:36px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:14px}
+ nav .links .btn{display:none}
+ .band{padding:44px 16px}
+ h2{font-size:30px}
+ .mbar{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:18px;background:rgba(42,12,18,.94);backdrop-filter:blur(12px);border:1px solid var(--line2);box-shadow:0 12px 30px rgba(0,0,0,.5);transition:transform .25s,opacity .25s}
+ .mbar.hide{transform:translateY(130%);opacity:0;pointer-events:none}
+ .mbar small{display:block;font-size:12px;color:var(--mute)}.mbar b{font:800 20px Cinzel,serif;color:var(--h)}
+ .mbar .btn{min-height:46px;padding:0 22px}
+ body{padding-bottom:84px}
+ .mgrid{grid-template-columns:1fr;gap:12px}
+ .dish{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center}
+ .dish img{height:110px;width:110px;align-self:center}.dish>div{padding:12px 14px}.dish h3{font-size:26px}
+ .lgrid{gap:10px}.logo-card{flex:0 0 calc(50% - 5px)}.logo-card figcaption{padding:8px 10px;font-size:13px}
+ .tabs{display:flex;width:100%}.tabs button{flex:1;padding:0 10px}
+ .glass{padding:20px}.cd b{font-size:22px}
+ input,select{font-size:16px}
+}
+.menu{background:var(--card)}
+.mhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:center}
+.fp{margin:0;text-align:center}.fp img{display:block;width:clamp(150px,16vw,210px);height:auto;background:#fff;border-radius:24px;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.fp figcaption{margin-top:10px;font-size:13px;color:var(--mute)}.fp b{display:block;font-size:16px;color:var(--h)}
+@media(max-width:600px){.mhead{grid-template-columns:minmax(0,1fr) 120px;gap:14px}.fp img{width:120px;border-radius:18px;padding:6px}.fp b{font-size:13px}.mhead .sub{display:none}}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:28px}
+.dish{border-radius:22px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}.dish img{display:block;width:100%;height:200px;object-fit:contain;background:#0e0f16}.dish>div{padding:16px 20px 20px}
+.dish h3{font:30px/1.1 'Great Vibes',cursive;color:var(--h);margin-bottom:8px}.dish ul{list-style:none;margin:0;padding:0}
+</style></head><body>
+<nav><a class="brand" href="#top">#PISUNITED 2K27</a><div class="links"><a href="#night">The night</a><a href="#passes">Passes</a><a href="#layout">Venue</a><a href="#menu">Menu</a><a href="#contact">Contact</a><a href="#partners">Organisers</a><a class="btn" href="#book">Book passes</a></div></nav>
+<header class="hero" id="top"><div class="bg"></div><div class="sharp" role="img" aria-label="The artist singing live on stage"></div><span class="stk">Live Sufi night</span><div class="hgrid">
+<div class="glass"><img src="img/logo.png" alt="#PISUNITED 2K27 New Year Party" width="1000" height="500">
+<div class="date"><b>31.12.2026</b><span>New Year's Eve</span></div>
+<p class="where">Gates open 7:00 pm · Imperial Palace, Datala Road, Chandrapur. Live Sufi night, DJ, dinner and fireworks to welcome 2027.</p><div class="cd"><div><b data-cd="d">--</b><small>days</small></div><div><b data-cd="h">--</b><small>hours</small></div><div><b data-cd="m">--</b><small>min</small></div><div><b data-cd="s">--</b><small>sec</small></div></div>
+<div class="cta"><a class="btn" href="#book">Book your passes</a><a class="btn ghost" href="#passes">See passes</a></div></div></div></header>
+<section class="band night" id="night"><div class="wrap"><h2>One Last Night<span>2026</span></h2>
+<p class="sub">Say goodbye to the year with live Sufi music and full band, a DJ set, unlimited food and fireworks at midnight.</p>
+<div class="nphotos"><img src="img/artist-stage.jpg" alt="Artist performing with the band" width="1400" height="933" loading="lazy"><img src="img/artist-hero.jpg" alt="Artist singing with arm raised" width="1800" height="1200" loading="lazy"></div></div></section>
+<section class="band anchor"><div class="wrap"><img src="img/anchor.jpg" alt="Anchor RJ Sam in a white gown on stage" width="900" height="1254" loading="lazy"><div><p class="script">Your host for the night</p><h2>RJ Sam</h2><p class="tagl">Engage · Entertain · Inspire</p>
+<p class="sub">Anchor, emcee and event host RJ Sam takes the stage on New Year's Eve to guide you through the whole night — from the first welcome to the last second of 2026.</p>
+<p class="sub">With warm energy, quick wit and a voice that gets the whole crowd involved, she'll make sure every guest feels part of the celebration, whether you're at a VIP table or on the dance floor.</p>
+<ul class="hostl"><li>Welcome and artist introductions</li><li>Crowd games, shout-outs and couple moments</li><li>Keeping the energy up between performances</li><li>Leading the big midnight countdown to 2027</li></ul></div></div></section>
+<section class="band" id="passes"><div class="wrap"><p class="script">Let's welcome 2027 in style!</p><h2>Pick your pass</h2><div class="pgrid" data-passes></div></div></section>
+<section class="band" id="layout"><div class="wrap vgrid"><figure class="vmap" style="margin:0"><img src="img/venue-layout.jpg" alt="Aerial layout of Imperial Palace: parking, main entry, stage, VIP tables, couple sitting, standing area, bars, dining hall, kitchen and toilets" width="1134" height="1387" loading="lazy"><figcaption class="note" style="margin-top:8px">Venue layout — Imperial Palace, Datala Road, Chandrapur</figcaption></figure><div><h2>Where you'll be</h2><p class="sub">Enter through the main entry from the parking area and follow the passage to your zone's entry.</p><ul class="zones">
+<li><i style="background:#c8962f"></i><div><b>VIP tables sitting</b><span>Closest to the stage, sofa seating, own VIP entry and bar — VIP Experience</span></div></li>
+<li><i style="background:#b04a5a"></i><div><b>Couple sitting</b><span>Decorated round tables via Entry 01 — Couples Package and Girls Group</span></div></li>
+<li><i style="background:#3a3f9c"></i><div><b>Couple &amp; stag standing</b><span>Dance floor with high tables via Entry 02 — Couple Standing and Standing Pass</span></div></li>
+<li><i style="background:#a8202a"></i><div><b>Starters &amp; bar</b><span>Two counters along the side of the seating zones</span></div></li>
+<li><i style="background:#cfc8b8"></i><div><b>Dining hall</b><span>Main course buffet in the lit glass hall</span></div></li></ul></div></div></section>
+<section class="band menu" id="menu"><div class="wrap"><div class="mhead"><div><p class="script">A feast for the night</p><h2>The menu</h2><p class="sub">Starters through the night at the bar counters, main course in the dining hall.</p></div><figure class="fp"><img src="img/siddharth.jpg" alt="Siddharth Premiere logo" width="330" height="350"><figcaption>Food partner<b>Siddharth Premiere</b></figcaption></figure></div><div class="mgrid" data-menu></div></div></section>
+<section class="band book" id="book"><div class="wrap">
+<p class="script">Limited passes, don't miss out</p><h2>Book your passes</h2>
+<p class="sub">Pick your pass, pay by UPI and upload the payment screenshot. Your confirmation email with your booking ID arrives straight away.</p>
+<ol class="steps" id="steps"><li class="on">1. Your details</li><li>2. Pay by UPI</li><li>3. Upload &amp; submit</li></ol>
+<form class="panel" id="p1" novalidate>
+<div class="row"><div><label for="name">Full name</label><input id="name" autocomplete="name" placeholder="Your name"></div>
+<div><label for="phone">Mobile / WhatsApp</label><input id="phone" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number"></div></div>
+<label for="email">Email — your booking emails come here</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+<div class="row"><div><label for="pass">Pass</label><select id="pass"></select></div>
+<div><label id="qlab">Number of persons</label><div class="qty"><button type="button" id="minus" aria-label="Fewer">−</button><output id="q" aria-labelledby="qlab">1</output><button type="button" id="plus" aria-label="More">+</button></div><div class="hint" id="qhint"></div></div></div>
+<div class="total"><span>Total to pay</span><b id="tot">₹0</b></div>
+<div class="err" id="e1" role="alert"></div><button class="btn" style="width:100%">Continue to payment</button></form>
+<div class="panel" id="p2" hidden><div class="pay"><div class="qr" id="qr"></div><div>
+<p style="margin:0">Scan with PhonePe, GPay, Paytm or any UPI app and pay exactly</p><div class="amt" id="amt">₹0</div>
+<div class="upi"><code id="upiId"></code><button class="sbtn" type="button" id="copy">Copy UPI ID</button><a class="sbtn" id="upiLink" href="#">Open UPI app</a></div>
+<p class="note">Paying to <b>SAI PRODUCTION AND EVENT</b> (SBI). The amount and booking reference <b id="ref1"></b> are filled in automatically — check the name before you pay.</p></div></div>
+<div class="nav2"><button class="btn ghost" type="button" id="back1">Back</button><button class="btn" type="button" id="paid">I've paid — next</button></div></div>
+<form class="panel" id="p3" hidden novalidate><label for="utr">UPI transaction ID / UTR (12 digits)</label>
+<input id="utr" inputmode="numeric" maxlength="12" placeholder="Shown in your UPI app after payment"><label>Payment screenshot</label>
+<label class="drop" for="shot"><input id="shot" type="file" accept="image/*"><span id="dropTxt">Tap to upload your payment screenshot</span><img id="prev" alt="Screenshot preview" hidden></label>
+<div class="err" id="e3" role="alert"></div><div class="nav2"><button class="btn ghost" type="button" id="back2">Back</button><button class="btn" id="submitBtn">Submit booking</button></div></form>
+<div class="panel done" id="p4" hidden><div class="tick">✓</div><h3 style="font-size:26px">Your booking is done!</h3>
+<p class="note" style="margin-top:12px" id="bidLab">Your pass number</p><div class="bid" id="bid"></div><p class="note" style="margin:6px 0 0">Also sent to <b id="sentTo"></b>.</p><table class="sumt" id="sumt"></table>
+<p style="color:var(--mute)">Collect your passes directly at the gate on 31st December — show the confirmation email at the entry. Every person gets their own pass. Gates open at 7:00 pm. Can't find the email? Check your spam folder or call us.</p>
+<p class="note" id="demoNote" hidden>Preview mode — nothing was saved and no email was sent.</p>
+<button class="btn ghost" type="button" id="again" style="margin-top:10px">Make another booking</button></div></div></section>
+<section class="band contact" id="contact"><div class="wrap"><h2>Contact &amp; offline tickets</h2><div class="cgrid">
+<div class="ccard"><h3>Call or WhatsApp</h3><ul class="ppl"><li>Vaibhav Balki <a href="tel:+919689119143">96891 19143</a></li><li>Sanket Marodkar <a href="tel:+918552031411">85520 31411</a></li><li>Palash Palangwar <a href="tel:+919511603566">95116 03566</a></li></ul></div>
+<div class="ccard"><h3>Buy offline (UPI or cash)</h3><ul><li>Mj Pan Palace</li><li>Global Tea Cafe</li><li>Imperial Palace</li><li>Siddharth Premier</li></ul></div>
+<div class="ccard"><h3>Good to know</h3>
+<details><summary>How do I get my passes?</summary><p>Show your booking ID from the email at the gate on 31st December and collect your passes there. Gates open at 7:00 pm.</p></details>
+<details><summary>When is my booking confirmed?</summary><p>Straight away — the confirmation email arrives as soon as you submit your payment details. We check every payment against our account; bookings with a fake or missing payment are cancelled.</p></details>
+<details><summary>VIP and couple passes</summary><p>VIP needs at least 4 persons in one booking — 4 or more, not fewer. Couple passes are for 1 man + 1 woman.</p></details></div></div></div></section>
+<section class="band spons" id="partners"><div class="wrap"><p class="script">Made possible by</p><h2>Organisers &amp; partners</h2>
+<h3 class="sgh">Organisers</h3>
+<div class="lgrid org">
+<figure class="logo-card"><img src="img/logos/sai.jpg" alt="Sai Production and Events logo" loading="lazy"><figcaption>Sai Production &amp; Events<span>Organiser</span></figcaption></figure>
+<figure class="logo-card"><img src="img/logos/imperial.jpg" alt="Imperial Palace and Event logo" loading="lazy"><figcaption>Imperial Palace &amp; Event<span>Organiser · venue</span></figcaption></figure>
+<figure class="logo-card"><img src="img/logos/palangwar.jpg" alt="Palangwar's Music logo" loading="lazy"><figcaption>Palangwar's Music<span>Organiser · sound</span></figcaption></figure>
+</div>
+<h3 class="sgh">Partners</h3>
+<div class="lgrid">
+<figure class="logo-card"><img src="img/logos/creative.jpg" alt="Creative Stage Production logo" loading="lazy"><figcaption>Creative Stage Production<span>Visual partner</span></figcaption></figure>
+<figure class="logo-card"><img src="img/logos/ursfx.jpg" alt="UR SFX.in logo" loading="lazy"><figcaption>UR SFX.in<span>Special effects partner</span></figcaption></figure>
+<figure class="logo-card"><img src="img/logos/vinay.jpg" alt="Vinay Lights and Truss logo" loading="lazy"><figcaption>Vinay Lights and Truss<span>Lights &amp; truss partner</span></figcaption></figure>
+<figure class="logo-card"><img src="img/logos/weddinggram.jpg" alt="Wedding Gram The Reel Studio logo" loading="lazy"><figcaption>Wedding Gram<span>Photo &amp; reels partner</span></figcaption></figure>
+<figure class="logo-card"><img src="img/logos/communite.jpg" alt="Communite CP logo" loading="lazy"><figcaption>Communite CP<span>Community partner</span></figcaption></figure>
+</div></div></section>
+<div class="mbar" id="mbar"><div><small>Passes from</small><b>₹1,500</b></div><a class="btn" href="#book">Book now</a></div>
+<footer>Organised by <b>Palangwar's Music</b>, <b>Imperial Events</b> and <b>Sai Production &amp; Events</b> · Food partner <b>Siddharth Premiere</b><br>#PISUNITED 2K27 — Let's welcome 2027 in style.</footer>
+<script src="lib/qrcode.js"></script>
+<script>window.TPL={pass:(x,l,out)=>{const f=v=>'₹'+v.toLocaleString('en-IN');return `<article class="pass" style="--c:${x.c}"><div class="main"><h3>${x.n}</h3><div class="meta">${x.who?`<span class="who">For ${x.who}</span>`:''}${x.min>1?`<span class="minb">${x.x} — book 4 or more</span>`:''}</div><ul>${x.f.map(i=>`<li>${i}</li>`).join('')}</ul></div><div class="stub"><div><div class="price">${f(x.p)}</div><div class="per">per ${x.unit} · ${out?'sold out':(l!=null?l+' left':'limited')}</div></div><button class="btn" data-p="${x.id}" ${out?'disabled':''}>Book now</button></div></article>`},
+dish:m=>`<div class="dish"><img src="${m.src||`img/food/${m.img}.jpg`}" alt="${m.h}"><div><h3>${m.h}${m.t?`<span class="tag ${m.t}">${m.t==='v'?'Veg':'Non-veg'}</span>`:''}</h3><ul>${m.i.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`};
+{const tabs=[...document.querySelectorAll('.tabs [role=tab]')];tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}));
+const mb=document.getElementById('mbar'),bk=document.getElementById('book'),hero=document.getElementById('top');if(mb&&'IntersectionObserver' in window){const vis={b:false,h:true};const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.target===bk)vis.b=e.isIntersecting;else vis.h=e.isIntersecting});mb.classList.toggle('hide',vis.b||vis.h)},{threshold:0.05});io.observe(bk);io.observe(hero)}}</script>
+<script src="app.js"></script>
+</body></html>
