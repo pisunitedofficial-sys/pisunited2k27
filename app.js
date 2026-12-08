@@ -9,7 +9,7 @@ const CONFIG={
 const PASSES=[
  {id:'vip',n:'VIP Experience',p:4000,unit:'person',c:'#e8b86a',min:4,max:12,x:'Minimum 4 persons',f:['Dedicated table service','Unlimited snacks & main course served at your table','Special artist interaction','Beautifully decorated tables with pots','Choice of 90 ml serve or 1 beer or 1 mocktail','Exclusive sofa sitting','Dedicated VIP bar counter section']},
  {id:'couple',n:'Couples Package',p:5000,unit:'couple',c:'#e0566b',min:1,max:5,who:'1 man + 1 woman',f:['Beautifully decorated tables','Comfortable chair seating','Dedicated snacks counter','Unlimited snacks & main course','Access to the bar counter']},
- {id:'girls',n:'Girls Group / Families',p:2500,unit:'person',c:'#c98bd9',min:1,max:12,kids:'Children under 10 free · age 10+ ₹2,500',f:['Children under 10 enter free','Beautifully decorated tables','Comfortable chair seating','Dedicated snacks counter','Unlimited snacks & main course','Access to the bar counter']},
+ {id:'girls',n:'Girls Group / Families',p:2500,unit:'person',c:'#c98bd9',min:2,max:5,badge:'2 to 5 persons · ₹2,500 each',kids:'Children under 10 free · age 10+ ₹2,500',f:['Children under 10 enter free','Beautifully decorated tables','Comfortable chair seating','Dedicated snacks counter','Unlimited snacks & main course','Access to the bar counter']},
  {id:'cstand',n:'Couple Standing Pass',p:2800,unit:'couple',c:'#5fbfb2',min:1,max:5,who:'1 man + 1 woman',f:['Unlimited snacks & main course','Access to the party & dance floor']},
  {id:'stand',n:'Standing Pass',p:1500,unit:'person',c:'#9ccf6e',min:1,max:10,f:['Unlimited snacks & main course','Access to the bar counter']}
 ];
@@ -46,7 +46,7 @@ const maxQ=c=>Math.min(c.max,left[c.id]!=null?left[c.id]:c.max);
 function upd(){const c=cur();st.q=Math.max(c.min,Math.min(st.q,maxQ(c)));
   $('qlab').textContent=c.unit==='couple'?'Number of couples':'Number of persons';
   $('q').textContent=st.q;$('tot').textContent=fmt(c.p*st.q);
-  $('qhint').textContent=c.min>1?`Minimum ${c.min} persons for this pass. You can book ${c.min} or more, not fewer.`:(c.unit==='couple'?'Each couple pass is for 1 man + 1 woman.':'');
+  $('qhint').textContent=c.badge?`Book ${c.min} to ${c.max} persons — ₹${c.p.toLocaleString('en-IN')} each.`:c.min>1?`Minimum ${c.min} persons for this pass. You can book ${c.min} or more, not fewer.`:(c.unit==='couple'?'Each couple pass is for 1 man + 1 woman.':'');
   $('minus').disabled=st.q<=c.min;$('kidsRow').hidden=c.id!=='girls';if(c.id!=='girls')st.kids=0;$('kq').textContent=st.kids;$('kminus').disabled=st.kids<=0;}
 function step(n){['p1','p2','p3','p4'].forEach((id,i)=>$(id).hidden=i!==n-1);[...$('steps').children].forEach((li,i)=>li.classList.toggle('on',i<Math.min(n,3)));$('book').scrollIntoView({behavior:'smooth',block:'start'})}
 
@@ -54,7 +54,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b
 $('pass').addEventListener('change',e=>{st.pass=e.target.value;st.q=cur().min;$('e1').textContent='';upd()});
 $('minus').onclick=()=>{const c=cur();if(st.q<=c.min){$('e1').textContent=`${c.n} needs at least ${c.min} ${c.unit}s.`;return}st.q--;$('e1').textContent='';upd()};
 $('kminus').onclick=()=>{st.kids=Math.max(0,st.kids-1);upd()};$('kplus').onclick=()=>{st.kids=Math.min(20,st.kids+1);upd()};
-$('plus').onclick=()=>{const c=cur();if(st.q>=maxQ(c))$('e1').textContent=`You can book up to ${maxQ(c)} ${c.unit}s of this pass at once.`;st.q++;upd()};
+$('plus').onclick=()=>{const c=cur();if(st.q>=maxQ(c))$('e1').textContent=`You can book up to ${maxQ(c)} ${c.unit}s of this pass at once.`;else $('e1').textContent='';st.q++;upd()};
 
 function upiString(){const c=cur();return `upi://pay?pa=${CONFIG.UPI_ID}&pn=${encodeURIComponent(CONFIG.UPI_NAME)}&am=${c.p*st.q}.00&cu=INR&tn=${encodeURIComponent(st.ref+' '+c.n)}`}
 $('p1').addEventListener('submit',e=>{e.preventDefault();
