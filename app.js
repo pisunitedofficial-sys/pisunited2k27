@@ -21,7 +21,7 @@ const MENU=[
  {h:'Indian breads',t:'v',i:['Lachha Paratha','Tandoori Roti','Chapati'],img:'bread'},
  {h:'On the side',t:'v',i:['Fresh Green Salad','Papad','Pickle','Green Chutney'],img:'salad'},
  {h:'Desserts',t:'v',i:['Moong Badam Halwa','Ras Angoori','Ice Cream'],img:'dessert'},
- {h:'Beverages',t:'',i:['Mocktails','Cocktails','Cold drinks','Water'],src:'img/food/drinks.svg'}
+ {h:'Beverages',t:'',i:['Mocktails','Cocktails','Cold drinks','Water'],src:'drinks.svg'}
 ];
 /* ================================= */
 const T=window.TPL||{};

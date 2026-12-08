@@ -76,8 +76,8 @@ footer{padding:36px max(5vw,16px);text-align:center;color:var(--mute);font-size:
 
 :root{color-scheme:dark;--bg:#1a0609;--card:#2a0c12;--field:#13040a;--ink:#f8ece0;--mute:#cdb3a8;--h:#f6dcc0;--acc:#a3233a;--acc-ink:#fff4e8;--acc2:#e6b98a;--line:rgba(240,200,160,.16);--line2:rgba(240,200,160,.28);--navbg:rgba(26,6,9,.82);--head:Cinzel,Georgia,serif}
 .hero{position:relative;overflow:hidden;isolation:isolate;min-height:min(92vh,820px);display:flex;align-items:center;padding:clamp(28px,5vw,64px) max(5vw,16px)}
-.hero .bg{position:absolute;inset:-60px;z-index:-3;background:url(img/artist-portrait.jpg) center 30%/cover;filter:blur(30px) sepia(.3) saturate(1.3) brightness(.42);transform:scale(1.15)}
-.hero .sharp{position:absolute;top:0;right:0;bottom:0;width:min(54%,700px);z-index:-2;background:url(img/artist-portrait.jpg) 50% 22%/cover;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 32%),linear-gradient(0deg,transparent 0%,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 32%),linear-gradient(0deg,transparent 0%,#000 22%);mask-composite:intersect}
+.hero .bg{position:absolute;inset:-60px;z-index:-3;background:url(artist-portrait.jpg) center 30%/cover;filter:blur(30px) sepia(.3) saturate(1.3) brightness(.42);transform:scale(1.15)}
+.hero .sharp{position:absolute;top:0;right:0;bottom:0;width:min(54%,700px);z-index:-2;background:url(artist-portrait.jpg) 50% 22%/cover;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 32%),linear-gradient(0deg,transparent 0%,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 32%),linear-gradient(0deg,transparent 0%,#000 22%);mask-composite:intersect}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 15% 50%,rgba(26,6,9,.65),transparent 70%),linear-gradient(0deg,var(--bg),transparent 30%)}
 .hero .stk{position:absolute;right:max(4vw,16px);bottom:clamp(24px,5vh,56px);left:auto;transform:rotate(-4deg)}
 .hgrid{max-width:1200px;width:100%;margin:0 auto}
@@ -162,25 +162,25 @@ footer{padding:36px max(5vw,16px);text-align:center;color:var(--mute);font-size:
 </style></head><body>
 <nav><a class="brand" href="#top">#PISUNITED 2K27</a><div class="links"><a href="#night">The night</a><a href="#passes">Passes</a><a href="#layout">Venue</a><a href="#menu">Menu</a><a href="#contact">Contact</a><a href="#partners">Organisers</a><a class="btn" href="#book">Book passes</a></div></nav>
 <header class="hero" id="top"><div class="bg"></div><div class="sharp" role="img" aria-label="The artist singing live on stage"></div><span class="stk">Live Sufi night</span><div class="hgrid">
-<div class="glass"><img src="img/logo.png" alt="#PISUNITED 2K27 New Year Party" width="1000" height="500">
+<div class="glass"><img src="logo.png" alt="#PISUNITED 2K27 New Year Party" width="1000" height="500">
 <div class="date"><b>31.12.2026</b><span>New Year's Eve</span></div>
 <p class="where">Gates open 7:00 pm · Imperial Palace, Datala Road, Chandrapur. Live Sufi night, DJ, dinner and fireworks to welcome 2027.</p><div class="cd"><div><b data-cd="d">--</b><small>days</small></div><div><b data-cd="h">--</b><small>hours</small></div><div><b data-cd="m">--</b><small>min</small></div><div><b data-cd="s">--</b><small>sec</small></div></div>
 <div class="cta"><a class="btn" href="#book">Book your passes</a><a class="btn ghost" href="#passes">See passes</a></div></div></div></header>
 <section class="band night" id="night"><div class="wrap"><h2>One Last Night<span>2026</span></h2>
 <p class="sub">Say goodbye to the year with live Sufi music and full band, a DJ set, unlimited food and fireworks at midnight.</p>
-<div class="nphotos"><img src="img/artist-stage.jpg" alt="Artist performing with the band" width="1400" height="933" loading="lazy"><img src="img/artist-hero.jpg" alt="Artist singing with arm raised" width="1800" height="1200" loading="lazy"></div></div></section>
-<section class="band anchor"><div class="wrap"><img src="img/anchor.jpg" alt="Anchor RJ Sam in a white gown on stage" width="900" height="1254" loading="lazy"><div><p class="script">Your host for the night</p><h2>RJ Sam</h2><p class="tagl">Engage · Entertain · Inspire</p>
+<div class="nphotos"><img src="artist-stage.jpg" alt="Artist performing with the band" width="1400" height="933" loading="lazy"><img src="artist-hero.jpg" alt="Artist singing with arm raised" width="1800" height="1200" loading="lazy"></div></div></section>
+<section class="band anchor"><div class="wrap"><img src="anchor.jpg" alt="Anchor RJ Sam in a white gown on stage" width="900" height="1254" loading="lazy"><div><p class="script">Your host for the night</p><h2>RJ Sam</h2><p class="tagl">Engage · Entertain · Inspire</p>
 <p class="sub">Anchor, emcee and event host RJ Sam takes the stage on New Year's Eve to guide you through the whole night — from the first welcome to the last second of 2026.</p>
 <p class="sub">With warm energy, quick wit and a voice that gets the whole crowd involved, she'll make sure every guest feels part of the celebration, whether you're at a VIP table or on the dance floor.</p>
 <ul class="hostl"><li>Welcome and artist introductions</li><li>Crowd games, shout-outs and couple moments</li><li>Keeping the energy up between performances</li><li>Leading the big midnight countdown to 2027</li></ul></div></div></section>
 <section class="band" id="passes"><div class="wrap"><p class="script">Let's welcome 2027 in style!</p><h2>Pick your pass</h2><div class="pgrid" data-passes></div></div></section>
-<section class="band" id="layout"><div class="wrap vgrid"><figure class="vmap" style="margin:0"><img src="img/venue-layout.jpg" alt="Aerial layout of Imperial Palace: parking, main entry, stage, VIP tables, couple sitting, standing area, bars, dining hall, kitchen and toilets" width="1134" height="1387" loading="lazy"><figcaption class="note" style="margin-top:8px">Venue layout — Imperial Palace, Datala Road, Chandrapur</figcaption></figure><div><h2>Where you'll be</h2><p class="sub">Enter through the main entry from the parking area and follow the passage to your zone's entry.</p><ul class="zones">
+<section class="band" id="layout"><div class="wrap vgrid"><figure class="vmap" style="margin:0"><img src="venue-layout.jpg" alt="Aerial layout of Imperial Palace: parking, main entry, stage, VIP tables, couple sitting, standing area, bars, dining hall, kitchen and toilets" width="1134" height="1387" loading="lazy"><figcaption class="note" style="margin-top:8px">Venue layout — Imperial Palace, Datala Road, Chandrapur</figcaption></figure><div><h2>Where you'll be</h2><p class="sub">Enter through the main entry from the parking area and follow the passage to your zone's entry.</p><ul class="zones">
 <li><i style="background:#c8962f"></i><div><b>VIP tables sitting</b><span>Closest to the stage, sofa seating, own VIP entry and bar — VIP Experience</span></div></li>
 <li><i style="background:#b04a5a"></i><div><b>Couple sitting</b><span>Decorated round tables via Entry 01 — Couples Package and Girls Group</span></div></li>
 <li><i style="background:#3a3f9c"></i><div><b>Couple &amp; stag standing</b><span>Dance floor with high tables via Entry 02 — Couple Standing and Standing Pass</span></div></li>
 <li><i style="background:#a8202a"></i><div><b>Starters &amp; bar</b><span>Two counters along the side of the seating zones</span></div></li>
 <li><i style="background:#cfc8b8"></i><div><b>Dining hall</b><span>Main course buffet in the lit glass hall</span></div></li></ul></div></div></section>
-<section class="band menu" id="menu"><div class="wrap"><div class="mhead"><div><p class="script">A feast for the night</p><h2>The menu</h2><p class="sub">Starters through the night at the bar counters, main course in the dining hall.</p></div><figure class="fp"><img src="img/siddharth.jpg" alt="Siddharth Premiere logo" width="330" height="350"><figcaption>Food partner<b>Siddharth Premiere</b></figcaption></figure></div><div class="mgrid" data-menu></div></div></section>
+<section class="band menu" id="menu"><div class="wrap"><div class="mhead"><div><p class="script">A feast for the night</p><h2>The menu</h2><p class="sub">Starters through the night at the bar counters, main course in the dining hall.</p></div><figure class="fp"><img src="siddharth.jpg" alt="Siddharth Premiere logo" width="330" height="350"><figcaption>Food partner<b>Siddharth Premiere</b></figcaption></figure></div><div class="mgrid" data-menu></div></div></section>
 <section class="band book" id="book"><div class="wrap">
 <p class="script">Limited passes, don't miss out</p><h2>Book your passes</h2>
 <p class="sub">Pick your pass, pay by UPI and upload the payment screenshot. Your confirmation email with your booking ID arrives straight away.</p>
@@ -217,23 +217,23 @@ footer{padding:36px max(5vw,16px);text-align:center;color:var(--mute);font-size:
 <section class="band spons" id="partners"><div class="wrap"><p class="script">Made possible by</p><h2>Organisers &amp; partners</h2>
 <h3 class="sgh">Organisers</h3>
 <div class="lgrid org">
-<figure class="logo-card"><img src="img/logos/sai.jpg" alt="Sai Production and Events logo" loading="lazy"><figcaption>Sai Production &amp; Events<span>Organiser</span></figcaption></figure>
-<figure class="logo-card"><img src="img/logos/imperial.jpg" alt="Imperial Palace and Event logo" loading="lazy"><figcaption>Imperial Palace &amp; Event<span>Organiser · venue</span></figcaption></figure>
-<figure class="logo-card"><img src="img/logos/palangwar.jpg" alt="Palangwar's Music logo" loading="lazy"><figcaption>Palangwar's Music<span>Organiser · sound</span></figcaption></figure>
+<figure class="logo-card"><img src="sai.jpg" alt="Sai Production and Events logo" loading="lazy"><figcaption>Sai Production &amp; Events<span>Organiser</span></figcaption></figure>
+<figure class="logo-card"><img src="imperial.jpg" alt="Imperial Palace and Event logo" loading="lazy"><figcaption>Imperial Palace &amp; Event<span>Organiser · venue</span></figcaption></figure>
+<figure class="logo-card"><img src="palangwar.jpg" alt="Palangwar's Music logo" loading="lazy"><figcaption>Palangwar's Music<span>Organiser · sound</span></figcaption></figure>
 </div>
 <h3 class="sgh">Partners</h3>
 <div class="lgrid">
-<figure class="logo-card"><img src="img/logos/creative.jpg" alt="Creative Stage Production logo" loading="lazy"><figcaption>Creative Stage Production<span>Visual partner</span></figcaption></figure>
-<figure class="logo-card"><img src="img/logos/ursfx.jpg" alt="UR SFX.in logo" loading="lazy"><figcaption>UR SFX.in<span>Special effects partner</span></figcaption></figure>
-<figure class="logo-card"><img src="img/logos/vinay.jpg" alt="Vinay Lights and Truss logo" loading="lazy"><figcaption>Vinay Lights and Truss<span>Lights &amp; truss partner</span></figcaption></figure>
-<figure class="logo-card"><img src="img/logos/weddinggram.jpg" alt="Wedding Gram The Reel Studio logo" loading="lazy"><figcaption>Wedding Gram<span>Photo &amp; reels partner</span></figcaption></figure>
-<figure class="logo-card"><img src="img/logos/communite.jpg" alt="Communite CP logo" loading="lazy"><figcaption>Communite CP<span>Community partner</span></figcaption></figure>
+<figure class="logo-card"><img src="creative.jpg" alt="Creative Stage Production logo" loading="lazy"><figcaption>Creative Stage Production<span>Visual partner</span></figcaption></figure>
+<figure class="logo-card"><img src="ursfx.jpg" alt="UR SFX.in logo" loading="lazy"><figcaption>UR SFX.in<span>Special effects partner</span></figcaption></figure>
+<figure class="logo-card"><img src="vinay.jpg" alt="Vinay Lights and Truss logo" loading="lazy"><figcaption>Vinay Lights and Truss<span>Lights &amp; truss partner</span></figcaption></figure>
+<figure class="logo-card"><img src="weddinggram.jpg" alt="Wedding Gram The Reel Studio logo" loading="lazy"><figcaption>Wedding Gram<span>Photo &amp; reels partner</span></figcaption></figure>
+<figure class="logo-card"><img src="communite.jpg" alt="Communite CP logo" loading="lazy"><figcaption>Communite CP<span>Community partner</span></figcaption></figure>
 </div></div></section>
 <div class="mbar" id="mbar"><div><small>Passes from</small><b>₹1,500</b></div><a class="btn" href="#book">Book now</a></div>
 <footer>Organised by <b>Palangwar's Music</b>, <b>Imperial Events</b> and <b>Sai Production &amp; Events</b> · Food partner <b>Siddharth Premiere</b><br>#PISUNITED 2K27 — Let's welcome 2027 in style.</footer>
-<script src="lib/qrcode.js"></script>
+<script src="qrcode.js"></script>
 <script>window.TPL={pass:(x,l,out)=>{const f=v=>'₹'+v.toLocaleString('en-IN');return `<article class="pass" style="--c:${x.c}"><div class="main"><h3>${x.n}</h3><div class="meta">${x.who?`<span class="who">For ${x.who}</span>`:''}${x.min>1?`<span class="minb">${x.x} — book 4 or more</span>`:''}</div><ul>${x.f.map(i=>`<li>${i}</li>`).join('')}</ul></div><div class="stub"><div><div class="price">${f(x.p)}</div><div class="per">per ${x.unit} · ${out?'sold out':(l!=null?l+' left':'limited')}</div></div><button class="btn" data-p="${x.id}" ${out?'disabled':''}>Book now</button></div></article>`},
-dish:m=>`<div class="dish"><img src="${m.src||`img/food/${m.img}.jpg`}" alt="${m.h}"><div><h3>${m.h}${m.t?`<span class="tag ${m.t}">${m.t==='v'?'Veg':'Non-veg'}</span>`:''}</h3><ul>${m.i.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`};
+dish:m=>`<div class="dish"><img src="${m.src||`${m.img}.jpg`}" alt="${m.h}"><div><h3>${m.h}${m.t?`<span class="tag ${m.t}">${m.t==='v'?'Veg':'Non-veg'}</span>`:''}</h3><ul>${m.i.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`};
 {const tabs=[...document.querySelectorAll('.tabs [role=tab]')];tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}));
 const mb=document.getElementById('mbar'),bk=document.getElementById('book'),hero=document.getElementById('top');if(mb&&'IntersectionObserver' in window){const vis={b:false,h:true};const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.target===bk)vis.b=e.isIntersecting;else vis.h=e.isIntersecting});mb.classList.toggle('hide',vis.b||vis.h)},{threshold:0.05});io.observe(bk);io.observe(hero)}}</script>
 <script src="app.js"></script>
