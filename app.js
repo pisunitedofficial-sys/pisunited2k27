@@ -2,7 +2,7 @@
 {
 /* ===== SETTINGS — edit these ===== */
 const CONFIG={
-  SCRIPT_URL:'https://script.google.com/macros/s/AKfycbwa-l74MNVlYIS1mo3u8bFD1vS5DbGzC6l5ujf_fCXBhoIEe0eckj0m_jGMHPoLQd4/exec',                 // paste your Google Apps Script web app URL here
+  SCRIPT_URL:'https://script.google.com/macros/s/AKfycby4YnADMNPYcCOqzavIVdVGGAtvYcj4B0Q9qPYNjw7tUgtkqgo7c6Mti-ViSaPTL-qf/exec',                 // paste your Google Apps Script web app URL here
   UPI_ID:'saiproductionevents25@sbi', // your UPI ID
   UPI_NAME:'SAI PRODUCTION AND EVENT'
 };
@@ -60,7 +60,7 @@ $('p1').addEventListener('submit',e=>{e.preventDefault();
   const n=$('name').value.trim(),ph=$('phone').value.replace(/\D/g,'').slice(-10),em=$('email').value.trim();
   let m='';if(n.length<2)m='Enter your full name.';else if(!/^[6-9]\d{9}$/.test(ph))m='Enter a valid 10-digit mobile number.';else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))m='Enter a valid email address — your booking emails go there.';
   $('e1').textContent=m;if(m)return;
-  st.ref='REF'+Date.now().toString().slice(-6);
+  st.ref='R'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,6).toUpperCase();
   $('amt').textContent=fmt(cur().p*st.q);$('ref1').textContent=st.ref;$('upiId').textContent=CONFIG.UPI_ID;
   const u=upiString();$('upiLink').href=u;$('qr').innerHTML='';
   try{const q=qrcode(0,'M');q.addData(u);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(_){$('qr').textContent='Pay to UPI ID '+CONFIG.UPI_ID}
@@ -69,6 +69,7 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(CONFIG.UPI_I
 $('back1').onclick=()=>step(1);$('paid').onclick=()=>step(3);$('back2').onclick=()=>step(2);
 $('shot').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;$('prev').src=URL.createObjectURL(f);$('prev').hidden=false;$('dropTxt').textContent=f.name});
 
+function jsonp(url){return new Promise((res,rej)=>{const cb='pisCb'+Math.random().toString(36).slice(2);const s=document.createElement('script');const done=()=>{clearTimeout(t);try{delete window[cb]}catch(_){window[cb]=undefined}s.remove()};const t=setTimeout(()=>{done();rej(new Error('timeout'))},15000);window[cb]=d=>{done();res(d)};s.onerror=()=>{done();rej(new Error('Failed to fetch'))};s.src=url+(url.includes('?')?'&':'?')+'callback='+cb;document.head.appendChild(s)})}
 function shrink(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,1280/Math.max(img.width,img.height));const cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);res(cv.toDataURL('image/jpeg',.8).split(',')[1])};img.onerror=()=>rej(new Error('img'));img.src=URL.createObjectURL(file)})}
 
 $('p3').addEventListener('submit',async e=>{e.preventDefault();
@@ -79,8 +80,10 @@ $('p3').addEventListener('submit',async e=>{e.preventDefault();
   const btn=$('submitBtn');btn.disabled=true;btn.textContent='Submitting…';let id,passNos=[];
   try{
     if(LIVE){data.shot=await shrink(f);
-      const r=await fetch(CONFIG.SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
-      const j=await r.json();if(!j.ok){if(j.left){left=j.left;renderPasses();upd()}throw new Error(j.error||'Booking failed')}id=j.id;passNos=j.passNos||[];if(j.left)left=j.left;
+      await fetch(CONFIG.SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+      let j=null;
+      for(let i=0;i<24&&!j;i++){await new Promise(r=>setTimeout(r,i?1500:1000));try{const r=await jsonp(CONFIG.SCRIPT_URL+'?action=result&ref='+encodeURIComponent(st.ref));if(!r.pending)j=r}catch(_){}}
+      if(!j)throw new Error('We could not confirm your booking yet. Please check your email in a few minutes before trying again, or call us.');if(!j.ok){if(j.left){left=j.left;renderPasses();upd()}throw new Error(j.error||'Booking failed')}id=j.id;passNos=j.passNos||[];if(j.left)left=j.left;
     }else{await new Promise(r=>setTimeout(r,700));const s0=101+Math.floor(Math.random()*40);passNos=Array.from({length:st.q},(_,i)=>'PIS-'+(s0+i));id=passNos.length>1?passNos[0]+' to '+passNos[passNos.length-1]:passNos[0];}
   }catch(err){$('e3').textContent=(err.message&&err.message!=='Failed to fetch'?err.message:'Could not submit. Check your internet connection and try again, or call us.');btn.disabled=false;btn.textContent='Submit booking';return}
   btn.disabled=false;btn.textContent='Submit booking';
@@ -96,5 +99,5 @@ function tick(){let s=Math.max(0,Math.floor((END-new Date())/1000));const d=Math
 tick();const cdTimer=setInterval(tick,1000);
 
 renderPasses();upd();
-if(LIVE){fetch(CONFIG.SCRIPT_URL+'?action=stock').then(r=>r.json()).then(j=>{if(j.ok){left=j.left;renderPasses();upd()}}).catch(()=>{})}
+if(LIVE){jsonp(CONFIG.SCRIPT_URL+'?action=stock').then(j=>{if(j.ok){left=j.left;renderPasses();upd()}}).catch(()=>{})}
 }
