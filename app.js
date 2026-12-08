@@ -69,20 +69,21 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(CONFIG.UPI_I
 $('back1').onclick=()=>step(1);$('paid').onclick=()=>step(3);$('back2').onclick=()=>step(2);
 $('shot').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;$('prev').src=URL.createObjectURL(f);$('prev').hidden=false;$('dropTxt').textContent=f.name});
 
-function jsonp(url){return new Promise((res,rej)=>{const cb='pisCb'+Math.random().toString(36).slice(2);const s=document.createElement('script');const done=()=>{clearTimeout(t);try{delete window[cb]}catch(_){window[cb]=undefined}s.remove()};const t=setTimeout(()=>{done();rej(new Error('timeout'))},15000);window[cb]=d=>{done();res(d)};s.onerror=()=>{done();rej(new Error('Failed to fetch'))};s.src=url+(url.includes('?')?'&':'?')+'callback='+cb;document.head.appendChild(s)})}
-function shrink(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,1280/Math.max(img.width,img.height));const cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);res(cv.toDataURL('image/jpeg',.8).split(',')[1])};img.onerror=()=>rej(new Error('img'));img.src=URL.createObjectURL(file)})}
+function postForm(url,payload){const n='pisF'+Math.random().toString(36).slice(2);const fr=document.createElement('iframe');fr.name=n;fr.style.display='none';document.body.appendChild(fr);const fm=document.createElement('form');fm.method='POST';fm.action=url;fm.target=n;fm.style.display='none';const i=document.createElement('input');i.type='hidden';i.name='payload';i.value=payload;fm.appendChild(i);document.body.appendChild(fm);fm.submit();setTimeout(()=>{fm.remove();fr.remove()},120000)}
+function jsonp(url){return new Promise((res,rej)=>{const cb='pisCb'+Math.random().toString(36).slice(2);const s=document.createElement('script');const done=()=>{clearTimeout(t);try{delete window[cb]}catch(_){window[cb]=undefined}s.remove()};const t=setTimeout(()=>{done();rej(new Error('timeout'))},5000);window[cb]=d=>{done();res(d)};s.onerror=()=>{done();rej(new Error('Failed to fetch'))};s.src=url+(url.includes('?')?'&':'?')+'callback='+cb;document.head.appendChild(s)})}
+function shrink(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,1000/Math.max(img.width,img.height));const cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);res(cv.toDataURL('image/jpeg',.7).split(',')[1])};img.onerror=()=>rej(new Error('img'));img.src=URL.createObjectURL(file)})}
 
 $('p3').addEventListener('submit',async e=>{e.preventDefault();
   const utr=$('utr').value.replace(/\D/g,'');const f=$('shot').files[0];let m='';
   if(utr.length!==12)m='Enter the 12-digit UPI transaction ID (UTR) from your payment app.';else if(!f)m='Upload a screenshot of your payment.';
   $('e3').textContent=m;if(m)return;
   const c=cur();const data={name:$('name').value.trim(),phone:$('phone').value.replace(/\D/g,'').slice(-10),email:$('email').value.trim(),pass:c.id,qty:st.q,utr,ref:st.ref};
-  const btn=$('submitBtn');btn.disabled=true;btn.textContent='Submitting…';let id,passNos=[];
+  const btn=$('submitBtn');btn.disabled=true;btn.textContent='Saving your booking…';$('e3').textContent='';$('e3').insertAdjacentHTML('beforeend','<span style="color:var(--mute)">This takes about 5–10 seconds. Please don\'t close the page.</span>');let id,passNos=[];
   try{
     if(LIVE){data.shot=await shrink(f);
-      await fetch(CONFIG.SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+      postForm(CONFIG.SCRIPT_URL,JSON.stringify(data));
       let j=null;
-      for(let i=0;i<24&&!j;i++){await new Promise(r=>setTimeout(r,i?1500:1000));try{const r=await jsonp(CONFIG.SCRIPT_URL+'?action=result&ref='+encodeURIComponent(st.ref));if(!r.pending)j=r}catch(_){}}
+      const t0=Date.now();for(let i=0;i<30&&!j&&Date.now()-t0<45000;i++){if(i)await new Promise(r=>setTimeout(r,1000));btn.textContent=i<3?'Confirming…':'Still confirming… please wait';try{const r=await jsonp(CONFIG.SCRIPT_URL+'?action=result&ref='+encodeURIComponent(st.ref));if(!r.pending)j=r}catch(_){}}
       if(!j)throw new Error('We could not confirm your booking yet. Please check your email in a few minutes before trying again, or call us.');if(!j.ok){if(j.left){left=j.left;renderPasses();upd()}throw new Error(j.error||'Booking failed')}id=j.id;passNos=j.passNos||[];if(j.left)left=j.left;
     }else{await new Promise(r=>setTimeout(r,700));const s0=101+Math.floor(Math.random()*40);passNos=Array.from({length:st.q},(_,i)=>'PIS-'+(s0+i));id=passNos.length>1?passNos[0]+' to '+passNos[passNos.length-1]:passNos[0];}
   }catch(err){$('e3').textContent=(err.message&&err.message!=='Failed to fetch'?err.message:'Could not submit. Check your internet connection and try again, or call us.');btn.disabled=false;btn.textContent='Submit booking';return}

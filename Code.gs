@@ -101,18 +101,22 @@ function doGet(e) {
 }
 
 function doPost(e) {
+  let raw = '';
+  try { raw = (e.parameter && e.parameter.payload) || (e.postData && e.postData.contents) || ''; } catch (_) {}
   let ref = '';
-  try { ref = String(JSON.parse(e.postData.contents).ref || ''); } catch (_) {}
-  const res = handleBooking(e);
-  if (ref) CacheService.getScriptCache().put('r_' + ref, JSON.stringify(res), 1800);
-  return json(res);
+  try { ref = String(JSON.parse(raw).ref || ''); } catch (_) {}
+  const cache = CacheService.getScriptCache();
+  const prev = ref ? cache.get('r_' + ref) : null;          // same booking sent twice -> same answer
+  const res = prev ? JSON.parse(prev) : handleBooking(raw);
+  if (ref) cache.put('r_' + ref, JSON.stringify(res), 1800);
+  return HtmlService.createHtmlOutput('ok');
 }
 
-function handleBooking(e) {
+function handleBooking(raw) {
   const lock = LockService.getScriptLock();
   try {
     lock.waitLock(20000);
-    const d = JSON.parse(e.postData.contents);
+    const d = JSON.parse(raw);
     const P = passes(), p = P[d.pass];
     const qty = Math.floor(Number(d.qty));
     const utr = String(d.utr || '').replace(/\D/g, '');
