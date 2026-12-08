@@ -2,7 +2,7 @@
 {
 /* ===== SETTINGS — edit these ===== */
 const CONFIG={
-  SCRIPT_URL:'https://script.google.com/macros/s/AKfycby4YnADMNPYcCOqzavIVdVGGAtvYcj4B0Q9qPYNjw7tUgtkqgo7c6Mti-ViSaPTL-qf/exec',                 // paste your Google Apps Script web app URL here
+  SCRIPT_URL:'https://script.google.com/macros/s/AKfycbyhFrLPjxHNAnHXN2fToTuvYVMhXwQoSibKK90xLOCguIbdO-6sUl4X3ZAAa8P_Gy6c/exec',                 // paste your Google Apps Script web app URL here
   UPI_ID:'saiproductionevents25@sbi', // your UPI ID
   UPI_NAME:'SAI PRODUCTION AND EVENT'
 };
