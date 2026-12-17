@@ -7,11 +7,11 @@ const CONFIG={
   UPI_NAME:'SAI PRODUCTION AND EVENT'
 };
 const PASSES=[
- {id:'vip',n:'VIP Experience',p:4000,unit:'person',c:'#e8b86a',min:4,max:12,x:'Minimum 4 persons',f:['Dedicated table service','Unlimited snacks & main course served at your table','Special artist interaction','Beautifully decorated tables with pots','Choice of 90 ml serve or 1 beer or 1 mocktail','Exclusive sofa sitting','Dedicated VIP bar counter section']},
- {id:'couple',n:'Couples Package',p:5000,unit:'couple',c:'#e0566b',min:1,max:5,who:'1 man + 1 woman',f:['Beautifully decorated tables','Comfortable chair seating','Dedicated snacks counter','Unlimited snacks & main course','Access to the bar counter']},
- {id:'girls',n:'Girls Group / Families',p:2500,unit:'person',c:'#c98bd9',min:2,max:5,badge:'2 to 5 persons · ₹2,500 each',kids:'Children under 10 free · age 10+ ₹2,500',f:['Children under 10 enter free','Beautifully decorated tables','Comfortable chair seating','Dedicated snacks counter','Unlimited snacks & main course','Access to the bar counter']},
- {id:'cstand',n:'Couple Standing Pass',p:2800,unit:'couple',c:'#5fbfb2',min:1,max:5,who:'1 man + 1 woman',f:['Unlimited snacks & main course','Access to the party & dance floor']},
- {id:'stand',n:'Standing Pass',p:1500,unit:'person',c:'#9ccf6e',min:1,max:10,f:['Unlimited snacks & main course','Access to the bar counter']}
+ {id:'vip',n:'VIP Experience',p:3499,op:4000,unit:'person',c:'#e8b86a',min:4,max:12,x:'Minimum 4 persons',f:['Dedicated table service','Unlimited snacks & main course served at your table','Special artist interaction','Beautifully decorated tables with pots','Choice of 90 ml serve or 1 beer or 1 mocktail','Exclusive sofa sitting','Dedicated VIP bar counter section']},
+ {id:'couple',n:'Couples Package',p:3999,op:5000,unit:'couple',c:'#e0566b',min:1,max:5,who:'1 man + 1 woman',f:['Beautifully decorated tables','Comfortable chair seating','Dedicated snacks counter','Unlimited snacks & main course','Access to the bar counter']},
+ {id:'girls',n:'Girls Group / Families',p:1999,op:2500,unit:'person',c:'#c98bd9',min:2,max:5,badge:'2 to 5 persons · ₹1,999 each',kids:'Children under 10 free · age 10+ ₹1,999',f:['Children under 10 enter free','Beautifully decorated tables','Comfortable chair seating','Dedicated snacks counter','Unlimited snacks & main course','Access to the bar counter']},
+ {id:'cstand',n:'Couple Standing Pass',p:2399,op:2800,unit:'couple',c:'#5fbfb2',min:1,max:5,who:'1 man + 1 woman',f:['Unlimited snacks & main course','Access to the party & dance floor']},
+ {id:'stand',n:'Standing Pass',p:1199,op:1500,unit:'person',c:'#9ccf6e',min:1,max:10,f:['Unlimited snacks & main course','Access to the bar counter']}
 ];
 const MENU=[
  {h:'Soup',t:'v',i:['Veg Manchow Soup','Veg Lemon Coriander Soup'],img:'soup'},
@@ -36,7 +36,7 @@ let left={};let st={pass:'vip',q:4,ref:'',kids:0};
 function renderPasses(){
   $$('[data-passes]').forEach(el=>{el.innerHTML=PASSES.map(x=>{const l=left[x.id];return T.pass(x,l,l===0)}).join('')});
   if(T.after)T.after();
-  $('pass').innerHTML=PASSES.map(x=>`<option value="${x.id}" ${left[x.id]===0?'disabled':''}>${x.n} — ${fmt(x.p)} per ${x.unit}${left[x.id]===0?' (sold out)':''}</option>`).join('');
+  $('pass').innerHTML=PASSES.map(x=>`<option value="${x.id}" ${left[x.id]===0?'disabled':''}>${x.n} — ${fmt(x.p)} per ${x.unit}${x.op?` (was ${fmt(x.op)})`:''}${left[x.id]===0?' (sold out)':''}</option>`).join('');
   $('pass').value=st.pass;
 }
 $$('[data-menu]').forEach(el=>el.innerHTML=MENU.map(m=>T.dish(m)).join(''));

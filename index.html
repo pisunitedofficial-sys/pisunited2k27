@@ -87,6 +87,7 @@ footer{padding:36px max(5vw,16px);text-align:center;color:var(--mute);font-size:
 .where{color:var(--mute);margin:8px 0 20px}
 .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 22px;max-width:420px}.cd div{text-align:center;padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}.cd b{display:block;font:700 26px Cinzel,serif}.cd small{font-size:12px;color:var(--mute)}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
+.ebhero{display:block;margin:0 0 18px;padding:12px 16px;border-radius:16px;background:linear-gradient(90deg,rgba(184,41,63,.9),rgba(138,22,40,.9));color:#fff4e8;text-decoration:none;font-size:15px;line-height:1.4}.ebhero s{opacity:.7}.ebhero strong{font-size:18px;color:#ffe2b8}
 .stk{background:var(--acc);color:#fff;font:26px/1 'Great Vibes',cursive;padding:10px 18px 8px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 @media(max-width:820px){.hero{display:block;min-height:0;padding:0 16px 20px}
  .hero .sharp{position:relative;inset:auto;width:calc(100% + 32px);margin:0 -16px;height:min(68vh,560px);background-position:50% 18%;-webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 28%);mask-image:linear-gradient(0deg,transparent 0%,#000 28%)}
@@ -110,7 +111,8 @@ footer{padding:36px max(5vw,16px);text-align:center;color:var(--mute);font-size:
 .pass li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;align-items:start}.pass li::before{content:"✓";color:var(--c);font-weight:700}
 .pass .stub{position:relative;display:grid;align-content:center;justify-items:center;gap:4px;padding:22px 18px;text-align:center;background:color-mix(in srgb,var(--c) 14%,var(--card));border-left:2px dashed rgba(255,255,255,.22)}
 .pass .stub::before,.pass .stub::after{content:"";position:absolute;left:-13px;width:24px;height:24px;border-radius:50%;background:var(--bg)}.pass .stub::before{top:-12px}.pass .stub::after{bottom:-12px}
-.pass .price{font:800 30px/1.1 Cinzel,serif;color:#fff;white-space:nowrap}.pass .per{font-size:13.5px;color:var(--mute)}
+.pass .price{font:800 30px/1.1 Cinzel,serif;color:#fff;white-space:nowrap}.ebanner{display:inline-block;margin:16px 0 0;padding:10px 18px;border-radius:14px;background:linear-gradient(90deg,#b8293f,#8a1628);color:#fff4e8;font-weight:600}
+.pass .was{font:600 17px Outfit;color:var(--mute);text-decoration:line-through;text-decoration-color:#e0566b;text-decoration-thickness:2px}.pass .eb{display:inline-block;font:700 11.5px Outfit;letter-spacing:.02em;color:#1a0609;background:var(--c);padding:3px 9px;border-radius:999px;margin-bottom:6px}.pass .per{font-size:13.5px;color:var(--mute)}
 .pass .btn{background:var(--c);border-color:var(--c);color:#1a0609;min-height:44px;width:100%;margin-top:12px}
 @media(max-width:640px){.pass{grid-template-columns:1fr}.pass ul{grid-template-columns:1fr}.pass .main{padding:20px}.pass .stub{border-left:0;border-top:2px dashed rgba(255,255,255,.22);grid-template-columns:auto auto;justify-content:space-between;align-items:center;text-align:left}.pass .stub .btn{grid-column:1/-1;margin-top:8px}.pass .stub::before,.pass .stub::after{display:none}}
 .vgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:start}@media(max-width:860px){.vgrid{grid-template-columns:1fr}}
@@ -165,6 +167,7 @@ footer{padding:36px max(5vw,16px);text-align:center;color:var(--mute);font-size:
 <div class="glass"><img src="logo.png" alt="#PISUNITED 2K27 New Year Party" width="1000" height="500">
 <div class="date"><b>31.12.2026</b><span>New Year's Eve</span></div>
 <p class="where">Gates open 7:00 pm · Imperial Palace, Datala Road, Chandrapur. Live Sufi night, DJ, dinner and fireworks to welcome 2027.</p><div class="cd"><div><b data-cd="d">--</b><small>days</small></div><div><b data-cd="h">--</b><small>hours</small></div><div><b data-cd="m">--</b><small>min</small></div><div><b data-cd="s">--</b><small>sec</small></div></div>
+<a class="ebhero" href="#passes"><b>Early bird offer</b> · passes from <s>₹1,500</s> <strong>₹1,199</strong> · till 20th December</a>
 <div class="cta"><a class="btn" href="#book">Book your passes</a><a class="btn ghost" href="#passes">See passes</a></div></div></div></header>
 <section class="band night" id="night"><div class="wrap"><h2>One Last Night<span>2026</span></h2>
 <p class="sub">Say goodbye to the year with live Sufi music and full band, a DJ set, unlimited food and fireworks at midnight.</p>
@@ -173,7 +176,7 @@ footer{padding:36px max(5vw,16px);text-align:center;color:var(--mute);font-size:
 <p class="sub">Anchor, emcee and event host RJ Sam takes the stage on New Year's Eve to guide you through the whole night — from the first welcome to the last second of 2026.</p>
 <p class="sub">With warm energy, quick wit and a voice that gets the whole crowd involved, she'll make sure every guest feels part of the celebration, whether you're at a VIP table or on the dance floor.</p>
 <ul class="hostl"><li>Welcome and artist introductions</li><li>Crowd games, shout-outs and couple moments</li><li>Keeping the energy up between performances</li><li>Leading the big midnight countdown to 2027</li></ul></div></div></section>
-<section class="band" id="passes"><div class="wrap"><p class="script">Let's welcome 2027 in style!</p><h2>Pick your pass</h2><div class="pgrid" data-passes></div></div></section>
+<section class="band" id="passes"><div class="wrap"><p class="script">Let's welcome 2027 in style!</p><h2>Pick your pass</h2><p class="ebanner">Early bird discount — valid till 20th December</p><div class="pgrid" data-passes></div></div></section>
 <section class="band" id="layout"><div class="wrap vgrid"><figure class="vmap" style="margin:0"><img src="venue-layout.jpg" alt="Aerial layout of Imperial Palace: parking, main entry, stage, VIP tables, couple sitting, standing area, bars, dining hall, kitchen and toilets" width="1134" height="1387" loading="lazy"><figcaption class="note" style="margin-top:8px">Venue layout — Imperial Palace, Datala Road, Chandrapur</figcaption></figure><div><h2>Where you'll be</h2><p class="sub">Enter through the main entry from the parking area and follow the passage to your zone's entry.</p><ul class="zones">
 <li><i style="background:#c8962f"></i><div><b>VIP tables sitting</b><span>Closest to the stage, sofa seating, own VIP entry and bar — VIP Experience</span></div></li>
 <li><i style="background:#b04a5a"></i><div><b>Couple sitting</b><span>Decorated round tables via Entry 01 — Couples Package and Girls Group</span></div></li>
@@ -191,7 +194,7 @@ footer{padding:36px max(5vw,16px);text-align:center;color:var(--mute);font-size:
 <label for="email">Email — your booking emails come here</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com">
 <div class="row"><div><label for="pass">Pass</label><select id="pass"></select></div>
 <div><label id="qlab">Number of persons</label><div class="qty"><button type="button" id="minus" aria-label="Fewer">−</button><output id="q" aria-labelledby="qlab">1</output><button type="button" id="plus" aria-label="More">+</button></div><div class="hint" id="qhint"></div></div></div>
-<div id="kidsRow" hidden><label id="klab">Children under 10 (free)</label><div class="qty"><button type="button" id="kminus" aria-label="Fewer children">−</button><output id="kq" aria-labelledby="klab">0</output><button type="button" id="kplus" aria-label="More children">+</button></div><div class="hint">Children under 10 enter free. Anyone aged 10 or above needs a full ₹2,500 pass — add them in the number of persons above.</div></div>
+<div id="kidsRow" hidden><label id="klab">Children under 10 (free)</label><div class="qty"><button type="button" id="kminus" aria-label="Fewer children">−</button><output id="kq" aria-labelledby="klab">0</output><button type="button" id="kplus" aria-label="More children">+</button></div><div class="hint">Children under 10 enter free. Anyone aged 10 or above needs a full ₹1,999 pass — add them in the number of persons above.</div></div>
 <div class="total"><span>Total to pay</span><b id="tot">₹0</b></div>
 <div class="err" id="e1" role="alert"></div><button class="btn" style="width:100%">Continue to payment</button></form>
 <div class="panel" id="p2" hidden><div class="pay"><div class="qr" id="qr"></div><div>
@@ -214,7 +217,7 @@ footer{padding:36px max(5vw,16px);text-align:center;color:var(--mute);font-size:
 <div class="ccard"><h3>Good to know</h3>
 <details><summary>How do I get my passes?</summary><p>Show your booking ID from the email at the gate on 31st December and collect your passes there. Gates open at 7:00 pm.</p></details>
 <details><summary>When is my booking confirmed?</summary><p>Straight away — the confirmation email arrives as soon as you submit your payment details. We check every payment against our account; bookings with a fake or missing payment are cancelled.</p></details>
-<details><summary>VIP, couple and family passes</summary><p>VIP needs at least 4 persons in one booking — 4 or more, not fewer. Couple passes are for 1 man + 1 woman. Girls Group / Families: book 2 to 5 persons at ₹2,500 each; children under 10 enter free.</p></details></div></div></div></section>
+<details><summary>VIP, couple and family passes</summary><p>VIP needs at least 4 persons in one booking — 4 or more, not fewer. Couple passes are for 1 man + 1 woman. Girls Group / Families: book 2 to 5 persons at ₹1,999 each; children under 10 enter free.</p></details></div></div></div></section>
 <section class="band spons" id="partners"><div class="wrap"><p class="script">Made possible by</p><h2>Organisers &amp; partners</h2>
 <h3 class="sgh">Organisers</h3>
 <div class="lgrid org">
@@ -230,10 +233,10 @@ footer{padding:36px max(5vw,16px);text-align:center;color:var(--mute);font-size:
 <figure class="logo-card"><img src="weddinggram.jpg" alt="Wedding Gram The Reel Studio logo" loading="lazy"><figcaption>Wedding Gram<span>Photo &amp; reels partner</span></figcaption></figure>
 <figure class="logo-card"><img src="communite.jpg" alt="Communite CP logo" loading="lazy"><figcaption>Communite CP<span>Community partner</span></figcaption></figure>
 </div></div></section>
-<div class="mbar" id="mbar"><div><small>Passes from</small><b>₹1,500</b></div><a class="btn" href="#book">Book now</a></div>
+<div class="mbar" id="mbar"><div><small>Early bird · from</small><b>₹1,199</b></div><a class="btn" href="#book">Book now</a></div>
 <footer>Organised by <b>Palangwar's Music</b>, <b>Imperial Events</b> and <b>Sai Production &amp; Events</b> · Food partner <b>Siddharth Premiere</b><br>#PISUNITED 2K27 — Let's welcome 2027 in style.</footer>
 <script src="qrcode.js"></script>
-<script>window.TPL={pass:(x,l,out)=>{const f=v=>'₹'+v.toLocaleString('en-IN');return `<article class="pass" style="--c:${x.c}"><div class="main"><h3>${x.n}</h3><div class="meta">${x.who?`<span class="who">For ${x.who}</span>`:''}${x.min>1?`<span class="minb">${x.badge||x.x+' — book '+x.min+' or more'}</span>`:''}${x.kids?`<span class="who">${x.kids}</span>`:''}</div><ul>${x.f.map(i=>`<li>${i}</li>`).join('')}</ul></div><div class="stub"><div><div class="price">${f(x.p)}</div><div class="per">per ${x.unit} · ${out?'sold out':(l!=null?l+' left':'limited')}</div></div><button class="btn" data-p="${x.id}" ${out?'disabled':''}>Book now</button></div></article>`},
+<script>window.TPL={pass:(x,l,out)=>{const f=v=>'₹'+v.toLocaleString('en-IN');return `<article class="pass" style="--c:${x.c}"><div class="main"><h3>${x.n}</h3><div class="meta">${x.who?`<span class="who">For ${x.who}</span>`:''}${x.min>1?`<span class="minb">${x.badge||x.x+' — book '+x.min+' or more'}</span>`:''}${x.kids?`<span class="who">${x.kids}</span>`:''}</div><ul>${x.f.map(i=>`<li>${i}</li>`).join('')}</ul></div><div class="stub"><div>${x.op?`<div class="eb">Early bird · till 20 Dec</div><div class="was">${f(x.op)}</div>`:''}<div class="price">${f(x.p)}</div><div class="per">per ${x.unit} · ${out?'sold out':(l!=null?l+' left':'limited')}</div></div><button class="btn" data-p="${x.id}" ${out?'disabled':''}>Book now</button></div></article>`},
 dish:m=>`<div class="dish"><img src="${m.src||`${m.img}.jpg`}" alt="${m.h}"><div><h3>${m.h}${m.t?`<span class="tag ${m.t}">${m.t==='v'?'Veg':'Non-veg'}</span>`:''}</h3><ul>${m.i.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`};
 {const tabs=[...document.querySelectorAll('.tabs [role=tab]')];tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}));
 const mb=document.getElementById('mbar'),bk=document.getElementById('book'),hero=document.getElementById('top');if(mb&&'IntersectionObserver' in window){const vis={b:false,h:true};const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.target===bk)vis.b=e.isIntersecting;else vis.h=e.isIntersecting});mb.classList.toggle('hide',vis.b||vis.h)},{threshold:0.05});io.observe(bk);io.observe(hero)}}</script>
